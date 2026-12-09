@@ -17,9 +17,9 @@ The questions are saved to a text file called `questions.txt`, so the user doesn
 The program was written in Java and uses JavaFX for its GUI. To run it in NetBeans:
 
 1. Open an existing JavaFX project or create a new JavaFX project with JDK 21 and JavaFX 21 configured. The source files in this repository need a working JavaFX setup.
-2. Create the package `com.mycompany.courseproject` under Source Packages, if it doesn't already exist.
-3. Copy the four Java files from `src/main/java/com/mycompany/courseproject/` into that package.
-4. Run `QuizMakerDisplay.java`, which is the main class of the program (`com.mycompany.courseproject.QuizMakerDisplay`).
+2. Make a package to contain all of the four classes.
+3. Copy the 4 Java files into the package and update the package declarations for each of them to the appropriate package.
+4. Run `QuizMakerDisplay.java`, which is the main class of the program. If you can't run it, change the main class of the package to 'QuizMakerDisplay'.
 
 ## How to Use:
 
