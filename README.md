@@ -33,9 +33,9 @@ When the program is first run, it creates three default questions if `questions.
 
 ## Files in the project
 
-- [Source code](src/main/java/com/mycompany/courseproject/): the four classes that make up the program.
-- [User manual](docs/User_Manual.txt): explains how to use the program.
-- [Implementation manual](docs/Implementation_Manual.txt): explains how the classes and methods work.
-- [UML class diagram](docs/Quiz_UML.mmd): shows the classes, their fields and methods, and their relationships. 
+- Source code: the four classes that make up the program.
+- User manual: explains how to use the program.
+- Implementation manual: explains how the classes and methods work.
+- UML class diagram: shows the classes, their fields and methods, and their relationships. 
 
 The main concepts used in the program are conditions, loops, Strings, arrays, inheritance, polymorphism, exceptions, recursion, and JavaFX.
