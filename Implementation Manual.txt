@@ -25,9 +25,8 @@ QuizMakerDisplay: This class extends the JavaFX Application class and is what ma
 It creates the menus, buttons, and text fields that the user will interact with, and calls the methods in QuizStorage based on
 what the user wants to do.
 
-The UML diagram (Quiz_UML.mmd) shows how these four classes are related, along with their fields and methods. It also shows that
-QuizMakerDisplay extends the JavaFX Application class, uses QuizStorage, and that QuizStorage contains QuestionStuff objects. The diagram
-can be viewed by opening its contents in Mermaid Live (https://mermaid.live/).
+The UML diagram (Project UML.mmd) shows how these four classes are related, along with their fields and methods. It also shows that
+QuizMakerDisplay extends the JavaFX Application class, uses QuizStorage, and that QuizStorage contains QuestionStuff objects. 
 
 Step 1: Storing the questions
 ----------------------------
