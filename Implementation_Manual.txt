@@ -1,0 +1,58 @@
+Implementation Manual
+=====================
+
+Purpose of the program
+----------------------
+
+The premise of the program is to make it easier for someone to study by allowing them to make a quiz based on whatever subject they want. The four classes in the program each have their own purpose, whether it be storing the information for a question, keeping track of all the questions, or displaying the program itself.
+
+The four classes
+----------------
+
+QuestionStuff: This is an abstract class that stores the question and the correct answer. It has getter methods for both of these values, as well as the abstract getOption and isCorrect methods.
+
+MultipleChoiceQuestion: This class extends the QuestionStuff class. It uses super to input the question and correct answer into the parent constructor and creates an array to store the three possible answers. It overrides getOption and isCorrect, which return a certain answer choice and determine whether the letter inputted by the user is correct, respectively.
+
+QuizStorage: This class is where all the questions are stored in an array. It is also where the methods for adding, editing, deleting, saving, loading, and counting the number of correct answers are located.
+
+QuizMakerDisplay: This class extends the JavaFX Application class and is what makes the program actually display on the screen. It creates the menus, buttons, and text fields that the user will interact with, and calls the methods in QuizStorage based on what the user wants to do.
+
+The UML diagram (Quiz_UML.mmd) shows how these four classes are related, along with their fields and methods. It also shows that QuizMakerDisplay extends the JavaFX Application class, uses QuizStorage, and that QuizStorage contains QuestionStuff objects. The diagram can be viewed by opening its contents in Mermaid Live (https://mermaid.live/).
+
+Step 1: Storing the questions
+----------------------------
+
+The constructor in QuizStorage first determines whether questions.txt exists. If it does, it calls loadQuestions. If it doesn't, it creates a QuestionStuff array with three positions and fills it with MultipleChoiceQuestion objects and calls saveQuestions. The three questions are the multiplication question, the question about which animal is not a fish, and the addition question.
+
+Even though the array is of type QuestionStuff, the objects in it are of type MultipleChoiceQuestion. Because MultipleChoiceQuestion is a child class of QuestionStuff, calling getOption or isCorrect through a QuestionStuff reference will use the overridden method in MultipleChoiceQuestion. This is how inheritance and polymorphism are used in the program, even though there is only one concrete type of question.
+
+Step 2: Taking the quiz and calculating the score
+-------------------------------------------------
+
+The startQuiz method creates a String array that is the same length as the array of questions. This array stores the letters that the user chooses. The showQuestion method displays the current question and the three possible answers. Based on which button was clicked, the checkAnswer method inputs A, B, or C into the answer array and determines whether it is correct. The questionAnswered variable makes it so that the user can't answer the same question again or move on before answering it.
+
+After all the questions have been answered, showResults calls countCorrect(answers, 0). This method uses recursion to go through the questions one at a time. If the index is equal to the length of the question array, the method will return 0, since there aren't any more questions to check. Otherwise, it calls itself with the next index and adds 1 if the current answer is correct. The final value returned is the user's score. This works well for a small quiz, though an extremely large quiz could cause a stack overflow.
+
+Step 3: Adding, editing, and deleting questions
+------------------------------------------------
+
+The same form is used for adding and editing questions. If editQuestion is -1, the user is adding a question. Otherwise, it corresponds to the index of the question being edited. The saveQuestion method checks the values inputted into the text fields, removes any unnecessary spaces from the ends, and makes sure the correct answer is A, B, or C before making a new MultipleChoiceQuestion object.
+
+The addQuestion method uses appendQuestion to create an array that is one position larger than the original one. It copies all the questions from the original array into the new one and puts the new question at the end. The changeQuestion method makes an array of the same length and replaces the question at the corresponding index. The deleteQuestion method makes an array that is one position smaller and copies every question except the one being deleted. In each case, the new array is saved before it replaces the old one.
+
+Step 4: Saving and loading questions
+------------------------------------
+
+The saveQuestions method uses PrintWriter to write the question, the three possible answers, and the correct letter to questions.txt, with each of these being on its own line. It uses a for loop to do this for every question and then closes the file. The loadQuestions method uses Scanner and a while loop to read the same five lines for each question, create the corresponding object, and append it to the array. The readLine method checks for blank or missing lines, and loadQuestions checks the correct letter. A finally block closes the Scanner.
+
+The program uses IOException and try-catch statements in case there is a problem saving or loading the file. The exists, checkError, and ioException methods are used for basic file checks. If the file can't be loaded, the program displays an error rather than replacing the saved questions. If the save fails, the old array is kept in memory. One limitation of this way of saving is that if the program is interrupted while writing the file, the previous file could be damaged. Because of this, important question files should be backed up.
+
+Course concepts used
+--------------------
+
+The program uses Strings for the question information and arrays to store questions, options, and the user's answers. Conditions are used to check user input, check answers, and control which screen is displayed. Loops are used to copy the arrays and go through the saved information. Inheritance and polymorphism are used in the question classes, recursion is used to calculate the score, and exception handling is used when dealing with the text file. JavaFX uses a stage, scenes, layout panes, buttons, text fields, and method references for event handlers.
+
+Checking that the program works
+-------------------------------
+
+The simplest way to check whether the parts of the program work together is to run QuizMakerDisplay in NetBeans. First, take a quiz and check whether the score corresponds to the answers that were chosen. Then add a question, edit one of the questions, and delete another one. Close the program and open it again to see whether those changes were kept. The program should also display a message if the user leaves an answer field blank, inputs a letter other than A, B, or C, or tries to take a quiz when there aren't any questions. These are steps that can be used to check the program during the demonstration.

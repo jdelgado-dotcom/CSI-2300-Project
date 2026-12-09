@@ -1,0 +1,37 @@
+User Manual
+===========
+
+Running the program
+-------------------
+
+The program uses JavaFX, so the four Java files need to be put into a JavaFX project in NetBeans. The package for all four classes is com.mycompany.courseproject. After this, the class that needs to be run is QuizMakerDisplay. More information on setting up the source files is in README.md.
+
+Main menu
+---------
+
+When the program opens, as long as the saved questions were loaded properly, there are three options that the user can choose from: Take Quiz, Add Question, and Edit Questions. The Main Menu button on the other screens will bring the user back to these three options.
+
+1. Taking the quiz
+
+After clicking Take Quiz, the user will be given a question with three possible answers. After they click one of the answers (A, B, or C), the program will tell them whether it was correct. If it was incorrect, the program will also tell them the correct letter. The user then clicks Next Question to move on to the next one. The user isn't able to skip a question or change their answer after clicking one of the choices. Once the user clicks Next Question after answering the last question, the program will display their score.
+
+2. Adding a question
+
+After clicking Add Question, the user will be given five text fields to fill out. The first is for the question itself, the next three are for the possible answers, and the last is for the letter that corresponds to the correct answer. The correct letter has to be A, B, or C, though lowercase letters will work as well.
+
+After all the information has been inputted, the user clicks Save Question. If they left one of the fields blank or put in an invalid letter, the program will tell them what needs to be fixed. If the question was saved, the text fields will be cleared so that the user can add another question if they want to.
+
+3. Editing and deleting a question
+
+After clicking Edit Questions, the first question will be displayed along with its answers and correct letter. The user can use the Previous and Next buttons to go through the questions. To change a question, they can change whatever information they want in the text fields and then click Save Question. If they go to another question or back to the main menu without saving, those changes won't be kept.
+
+If the user wants to get rid of a question altogether, they can click Delete Question while that question is being displayed. The saved question will be deleted immediately, so make sure it is the question they actually want to remove. If the user deletes every question, the program will tell them to add a question first.
+
+Saving the questions
+--------------------
+
+The program will save the questions to questions.txt every time a question is successfully added, edited, or deleted. Because of this, even if the user closes the program, the changes they made will still be there the next time they run it from the same working directory. This also applies if every question has been deleted. The three default questions only come back if the file is missing.
+
+If the program says that it can't load or save the questions, check the file and whether the program is able to write to that folder. Make a backup before changing the file manually. Each question is made up of five lines: the question, answers A, B, and C, and the correct letter. The fields cannot be blank, and the last line of each question has to be A, B, or C.
+
+To reset the quiz to the three questions that the program starts with, close the program, back up questions.txt, remove the original file, and then run the program again.
