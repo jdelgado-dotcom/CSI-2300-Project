@@ -4,7 +4,9 @@ Implementation Manual
 Purpose of the program
 ----------------------
 
-The premise of the program is to make it easier for someone to study by allowing them to make a quiz based on whatever subject they want. The four classes in the program each have their own purpose, whether it be storing the information for a question, keeping track of all the questions, or displaying the program itself.
+The premise of the program is to make it easier for someone to study by allowing them to make a quiz based on whatever subject they want.
+The four classes in the program each have their own purpose, whether it be storing the information for a question, keeping track of all
+the questions, or displaying the program itself.
 
 The four classes
 ----------------
