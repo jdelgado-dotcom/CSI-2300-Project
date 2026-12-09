@@ -4,8 +4,7 @@ User Manual
 Running the program
 -------------------
 
-The program uses JavaFX, so the four Java files need to be put into a JavaFX project in NetBeans. The package for all four classes is 
-com.mycompany.courseproject. After this, the class that needs to be run is QuizMakerDisplay. More information on setting up the source
+The program uses JavaFX, so the four Java files need to be put into a JavaFX project in NetBeans. All four classes have to be in the same package. After this, the class that needs to be run is QuizMakerDisplay. More information on setting up the source
 files is in README.md.
 
 Main menu
